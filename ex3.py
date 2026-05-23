@@ -1,0 +1,29 @@
+def create_rating(students):
+
+    n = len(students)
+
+    for i in range(n):
+
+        max_index = i
+
+        for j in range(i + 1, n):
+
+            if students[j][1] > students[max_index][1]:
+                max_index = j
+
+        students[i], students[max_index] = students[max_index], students[i]
+
+    return students
+
+
+students = [
+    ["Іван", 85],
+    ["Олена", 95],
+    ["Марія", 88],
+    ["Андрій", 79]
+]
+
+rating = create_rating(students)
+
+for student in rating:
+    print(student[0], "-", student[1])
